@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    
+    <!-- STAGE 1: Password Gate -->
+    <section id="gate-card" class="card">
+      <p class="eyebrow">Scavenger Hunt — Final Stop</p>
+      <h1>Happy Birthday!</h1>
+      <p class="subtitle">
+        You made it to the end. Enter the secret password from your final clue to unlock your gift.
+      </p>
+
+      <form id="unlock-form" autocomplete="off">
+        <div class="input-group">
+          <input 
+            type="text" 
+            id="password-input" 
+            placeholder="Enter secret password..." 
+            aria-label="Secret password"
+            required 
+          />
+          <button type="submit">Unlock</button>
+        </div>
+        <p id="error-msg" class="error-msg" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- STAGE 2: Voucher Reveal (Hidden initially) -->
+    <section id="voucher-card" class="card hidden">
+      <p class="eyebrow">Unlocked</p>
+      <h1>Your Birthday Gift</h1>
+      <p class="subtitle">
+        [Placeholder: Add a personal birthday message here later!]
+      </p>
+
+      <div class="voucher-box">
+        <span class="voucher-label">Gift Voucher</span>
+        <h2 class="voucher-title">[Experience / Store Name]</h2>
+        <p class="voucher-details">
+          Placeholder details — swap this out later with your voucher code, instructions, or an image of the voucher.
+        </p>
+        <div class="voucher-code">
+          <span>CODE:</span> <strong>XXXX-XXXX-XXXX</strong>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

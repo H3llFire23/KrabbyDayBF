@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>One last clue…</title>
+  <meta name="description" content="The final stop of the hunt." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#160c18" />
+  <meta property="og:title" content="One last clue…" />
+  <meta property="og:description" content="The final stop of the hunt." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="bloom" aria-hidden="true"></div>
+
+  <main>
+    <!-- 1. The locked door -->
+    <section id="gate" class="gate">
+      <svg class="emblem" viewBox="0 0 160 160" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6e3a8" />
+            <stop offset=".5" stop-color="#d4a85a" />
+            <stop offset="1" stop-color="#9c7438" />
+          </linearGradient>
+          <radialGradient id="g-glow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#fff6dc" />
+            <stop offset=".6" stop-color="#f3d58e" stop-opacity=".6" />
+            <stop offset="1" stop-color="#f3d58e" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <circle class="emblem-glow" cx="80" cy="80" r="70" fill="url(#g-glow)" />
+        <circle cx="80" cy="80" r="66" fill="none" stroke="url(#g-gold)" stroke-width="1.5" />
+        <circle class="emblem-ring" cx="80" cy="80" r="58" fill="none" stroke="url(#g-gold)" stroke-width=".8" stroke-dasharray="2 5" />
+        <g fill="url(#g-gold)">
+          <path d="M80 6 l3 7 -3 3 -3 -3z" />
+          <path d="M80 154 l3 -7 -3 -3 -3 3z" />
+          <path d="M6 80 l7 3 3 -3 -3 -3z" />
+          <path d="M154 80 l-7 3 -3 -3 3 -3z" />
+        </g>
+        <path class="keyhole" d="M80 48a16 16 0 0 0-8.5 29.6L66 112h28l-5.5-34.4A16 16 0 0 0 80 48z" fill="#1b0f1e" stroke="url(#g-gold)" stroke-width="2" />
+      </svg>
+
+      <p class="eyebrow">The hunt ends here</p>
+      <h1 class="gate-title">One last word</h1>
+      <p class="gate-copy">Every clue has led you to this door.<br />Speak the passphrase to open it.</p>
+
+      <form id="unlock-form" class="unlock" autocomplete="off" novalidate>
+        <label for="pass" class="sr-only">Passphrase</label>
+        <input id="pass" name="pass" type="text" placeholder="passphrase"
+               autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+               enterkeyhint="go" required />
+        <button type="submit" id="unlock-btn">
+          <span class="btn-label">Open</span>
+        </button>
+      </form>
+      <p id="gate-msg" class="gate-msg" aria-live="polite"></p>
+    </section>
+
+    <!-- 2. The celebration (revealed) -->
+    <section id="celebration" class="celebration" hidden>
+      <p class="eyebrow">You found it</p>
+      <h1 id="hb" class="hb"><span class="line">Happy</span> <span class="line">Birthday</span></h1>
+      <p class="thanks">Thank you for playing.</p>
+      <p class="thanks-sub">Every riddle solved, every clue found.<br />The last one was saved for something special.</p>
+      <button type="button" class="scroll-cue" id="to-gift">
+        <span>Open your gift</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </section>
+
+    <!-- 3. The gift (filled from the encrypted payload) -->
+    <section id="gift" class="gift" hidden>
+      <article class="invite">
+        <svg class="corner tl" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56V20C4 11 11 4 20 4h36M12 56V24c0-7 5-12 12-12h32M20 30a10 10 0 0 1 10-10" /><circle cx="20" cy="20" r="2.4" /></svg>
+        <svg class="corner tr" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56V20C4 11 11 4 20 4h36M12 56V24c0-7 5-12 12-12h32M20 30a10 10 0 0 1 10-10" /><circle cx="20" cy="20" r="2.4" /></svg>
+        <svg class="corner bl" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56V20C4 11 11 4 20 4h36M12 56V24c0-7 5-12 12-12h32M20 30a10 10 0 0 1 10-10" /><circle cx="20" cy="20" r="2.4" /></svg>
+        <svg class="corner br" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 56V20C4 11 11 4 20 4h36M12 56V24c0-7 5-12 12-12h32M20 30a10 10 0 0 1 10-10" /><circle cx="20" cy="20" r="2.4" /></svg>
+
+        <p class="invite-eyebrow" data-field="eyebrow"></p>
+        <h2 class="invite-title">
+          <span data-field="title"></span>
+          <em data-field="titleAccent"></em>
+        </h2>
+
+        <div class="ornament" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+
+        <p class="invite-blurb" data-field="blurb"></p>
+
+        <div class="venue">
+          <p class="venue-name" data-field="venue"></p>
+          <p class="venue-tag" data-field="venueTagline"></p>
+        </div>
+
+        <dl class="details">
+          <div>
+            <dt>When</dt>
+            <dd><span data-field="dateLabel"></span><span class="time" data-field="timeLabel"></span></dd>
+          </div>
+          <div>
+            <dt>Where</dt>
+            <dd><span data-field="building"></span><br /><span class="muted" data-field="address"></span></dd>
+          </div>
+          <div>
+            <dt>Finding it</dt>
+            <dd class="muted" data-field="wayfinding"></dd>
+          </div>
+        </dl>
+
+        <p class="countdown" id="countdown"></p>
+
+        <div class="actions">
+          <button type="button" class="btn btn-gold" id="add-cal">Add to calendar</button>
+          <a class="btn btn-line" id="gcal" target="_blank" rel="noopener">Google Calendar</a>
+          <a class="btn btn-line" id="maps" target="_blank" rel="noopener">Directions</a>
+          <a class="btn btn-line" id="site" target="_blank" rel="noopener" data-field="websiteLabel"></a>
+        </div>
+
+        <p class="signoff"><span data-field="signoff"></span> <span class="x">x</span></p>
+      </article>
+
+      <button type="button" class="replay" id="replay">Replay the celebration</button>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">This last stop needs JavaScript switched on to open.</p></noscript>
+
+  <script src="assets/gift.enc.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
